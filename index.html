@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dawn of Time</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="rough2" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+<canvas id="map"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <div class="tb-civ"><span id="tb-badge"></span><div><div id="tb-name"></div><div id="tb-leader"></div></div></div>
+    <div class="tb-year"><div id="tb-year"></div><div id="tb-era"></div></div>
+    <div class="tb-stat" title="Treasury and income per turn"><span class="coin"></span><b id="tb-gold"></b><span id="tb-income"></span></div>
+    <div class="tb-research" id="tb-research" title="Click to open the technology tree">
+      <div class="r-top"><span id="tb-tech"></span><span id="tb-turns"></span></div>
+      <div class="bar"><i id="tb-bar"></i></div>
+    </div>
+    <div class="tb-slider" title="Share of trade spent on science (the rest becomes gold)">
+      <label>Science <b id="tb-rate"></b></label>
+      <input type="range" id="tb-sci" min="0" max="100" step="10">
+    </div>
+    <div class="tb-res" id="tb-res"></div>
+    <div class="tb-buttons">
+      <button data-act="tech" title="Technology (T)">Knowledge</button>
+      <button data-act="diplo" title="The council of kings (D)">Kings</button>
+      <button data-act="empire" title="Your cities (E)">Cities</button>
+      <button data-act="legacy" title="Legacy standings (L)">Legacy</button>
+      <button data-act="chronicle" title="The story so far (H)">Chronicle</button>
+      <button data-act="menu" title="Menu (Esc)">Menu</button>
+      <button id="tb-sound" title="Sound">♪</button>
+    </div>
+  </div>
+  <div id="doom" class="hidden"></div>
+  <div id="toasts"></div>
+  <div id="log"></div>
+  <div id="minibox">
+    <div id="tileinfo"></div>
+    <canvas id="mini" width="600" height="390"></canvas>
+  </div>
+  <div id="unitpanel"></div>
+  <button id="endturn">End Turn <kbd>Enter</kbd></button>
+</div>
+
+<div id="start"></div>
+<div id="tip"></div>
+<div id="modal-root"></div>
+
+<script src="js/data.js"></script>
+<script src="js/map.js"></script>
+<script src="js/game.js"></script>
+<script src="js/events.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/audio.js"></script>
+</body>
+</html>
